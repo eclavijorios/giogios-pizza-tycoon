@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>GioGio's Pizza Tycoon</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="ui">
+  <div class="hud">
+    <div class="stat">💵 $<span class="v" id="money">0</span></div>
+    <div class="stat">🍕 <span class="v" id="carry">0</span>/<span class="v" id="cap">3</span></div>
+    <div class="stat">📍 <span class="v" id="state">SANTIAGO</span></div>
+    <div class="stat">⭐ <span class="v" id="prestige">1</span></div>
+    <div class="stat">🪑 <span class="v" id="chairs">0</span>/<span class="v" id="totalChairs">0</span></div>
+    <div class="stat">👨‍🍳<span class="v" id="emp-cook">0</span>/<span class="v" id="max-cook">5</span> 🧑‍💼<span class="v" id="emp-cashier">0</span>/<span class="v" id="max-cashier">3</span> 🧹<span class="v" id="emp-cleaner">0</span>/<span class="v" id="max-cleaner">4</span> 🛵<span class="v" id="emp-driver">0</span>/<span class="v" id="max-driver">3</span></div>
+  </div>
+  <div id="controls">
+    <button id="up-cap">+1 Carga $<span id="cost-cap">20</span></button>
+    <button id="up-speed">Velocidad $<span id="cost-speed">30</span></button>
+    <button id="up-oven">Horno $<span id="cost-oven">80</span></button>
+    <button id="up-oven-speed">Turbo Horno $<span id="cost-ovenSpeed">200</span></button>
+    <button id="up-emp-speed">Emp. Velocidad $<span id="cost-empSpeed">150</span></button>
+    <button id="up-price">Precio Pizza $<span id="cost-pizzaPrice">300</span></button>
+    <button class="shop" id="hire-cook">👨‍🍳 $<span id="cost-cook">300</span></button>
+    <button class="shop" id="hire-cashier">🧑‍💼 $<span id="cost-cashier">500</span></button>
+    <button class="shop" id="hire-cleaner">🧹 $<span id="cost-cleaner">400</span></button>
+    <button class="shop" id="hire-driver">🛵 $<span id="cost-driver">800</span></button>
+    <button class="shop" id="opendr">🛵 Delivery $<span id="cost-dr">1500</span></button>
+    <button class="ad" id="ad-speed">📺 Vel x2</button>
+    <button class="ad" id="ad-money">📺 +$500</button>
+    <button class="shop" id="prestige-btn">🌟 Nueva Sucursal</button>
+    <button class="danger" id="reset-btn">🗑️ Reiniciar</button>
+  </div>
+</div>
+
+<div id="logo">🍕 <span>GIOGIO'S</span> PIZZA</div>
+
+<div id="help">
+  <b>WASD/Flechas</b>: Movimiento libre<br>
+  <b>Click</b>: Pathfinding (grid)<br>
+  <b>F3</b>: Debug<br>
+  Acércate a los círculos para interactuar
+</div>
+
+<div id="debug"></div>
+
+<div id="joystick"><div id="stick"></div></div>
+<div id="toast"></div>
+<div class="modal" id="prestige-modal">
+  <div class="modal-content">
+    <h2 id="modal-title">¡NUEVA SUCURSAL!</h2>
+    <p id="modal-text"></p>
+    <button>CONTINUAR</button>
+  </div>
+</div>
+<div class="modal" id="reset-modal">
+  <div class="modal-content">
+    <h2 style="color:#ff4050">🗑️ REINICIAR</h2>
+    <p>¿Estás seguro? Se perderá <b>todo el progreso</b>.</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:16px">
+      <button class="danger" id="reset-confirm">Sí, reiniciar</button>
+      <button id="reset-cancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
